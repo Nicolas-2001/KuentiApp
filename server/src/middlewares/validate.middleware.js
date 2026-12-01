@@ -11,7 +11,7 @@ export const validate = (schemas) => (req, res, next) => {
 			req.validated[source] = result.data;
 		} else {
 			const errors = result.error.issues.map((issue) => ({
-				field: issue.path.join("."),
+				field: issue.path.join(".") || source,
 				message: issue.message,
 			}));
 			allErrors.push(...errors);

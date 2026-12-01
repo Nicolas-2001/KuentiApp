@@ -5,6 +5,7 @@ const rawEnv = Object.fromEntries(Object.entries(process.env).filter(([, value])
 
 const envSchema = z.object({
 	PORT: z.coerce.number().int().positive().default(3000),
+	NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 	DB_HOST: z.string(),
 	DB_PORT: z.coerce.number().int().positive(),
 	DB_USER: z.string(),

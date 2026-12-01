@@ -1,7 +1,9 @@
 import { AppError } from "../errors/app-error.js";
+import { translateMysqlError } from "../utils/mysql-errors.js";
 import { sendResponse } from "../utils/send-response.js";
 
 export function errorHandler(err, req, res, next) {
+	err = translateMysqlError(err);
 	if (err instanceof AppError) {
 		return sendResponse.error(res, err.statusCode, err.message, err.errors);
 	}
