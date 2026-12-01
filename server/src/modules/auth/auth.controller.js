@@ -1,4 +1,4 @@
-import { registerUser } from "./auth.service.js";
+import { registerUser, loginUser } from "./auth.service.js";
 import { signAccessToken } from "../../utils/jwt.js";
 import { sendResponse } from "../../utils/send-response.js";
 import { ENVIRONMENT } from "../../configs/environment.js";
@@ -22,5 +22,18 @@ export async function register(req, res) {
 		201,
 		{ user: { id: userId, name, email } },
 		"User registered successfully",
+	);
+}
+
+export async function login(req, res) {
+	const { email, password } = req.validated.body;
+	const { id, name, email: userEmail } = await loginUser({ email, password });
+	const { token, expiresAt } = signAccessToken(id);
+	res.cookie(SESSION_COOKIE, token, { ...sessionCookieOptions, expires: expiresAt });
+	return sendResponse.success(
+		res,
+		200,
+		{ user: { id, name, email: userEmail } },
+		"User logged in successfully",
 	);
 }

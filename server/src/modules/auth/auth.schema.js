@@ -15,9 +15,9 @@ export const registerSchema = z.object({
 	email,
 	password: z
 		.string("Password is required")
-		.trim()
 		.max(128, "Password must be at most 128 characters")
 		.refine((value) => [...value].length >= 8, "Password must be at least 8 characters")
+		.refine((value) => value === value.trim(), "Password cannot start or end with spaces")
 		.regex(/\p{Lu}/u, "Password must include an uppercase letter")
 		.regex(/\p{Nd}/u, "Password must include a number")
 		.regex(/[\p{P}\p{S}]/u, "Password must include a symbol (for example: ! @ # $ % & * ?)"),

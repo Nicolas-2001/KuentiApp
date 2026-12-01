@@ -7,3 +7,11 @@ export async function createUser({ name, email, passwordHash }) {
 	);
 	return result.insertId;
 }
+
+export async function findActiveUserByEmail(email) {
+	const [rows] = await pool.query(
+		"SELECT id, name, email, password_hash AS passwordHash, is_active AS isActive FROM users WHERE email = ? AND is_active = 1",
+		[email],
+	);
+	return rows[0];
+}
