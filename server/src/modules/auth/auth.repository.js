@@ -15,3 +15,11 @@ export async function findActiveUserByEmail(email) {
 	);
 	return rows[0];
 }
+
+export async function findActiveUserById(id) {
+	const [rows] = await pool.query(
+		"SELECT id, name, email FROM users WHERE id = ? AND is_active = 1",
+		[id],
+	);
+	return rows[0];
+}

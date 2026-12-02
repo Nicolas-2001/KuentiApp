@@ -1,5 +1,5 @@
 import argon2 from "argon2";
-import { createUser, findActiveUserByEmail } from "./auth.repository.js";
+import { createUser, findActiveUserByEmail, findActiveUserById } from "./auth.repository.js";
 import { UnauthorizedError } from "../../errors/http-errors.js";
 
 const DUMMY_PASSWORD_HASH = await argon2.hash(
@@ -19,6 +19,14 @@ export async function loginUser({ email, password }) {
 	);
 	if (!user || !isPasswordValid) {
 		throw new UnauthorizedError("Invalid email or password");
+	}
+	return { id: user.id, name: user.name, email: user.email };
+}
+
+export async function getUserById({ id }) {
+	const user = await findActiveUserById(id);
+	if (!user) {
+		throw new UnauthorizedError("User not found");
 	}
 	return { id: user.id, name: user.name, email: user.email };
 }
