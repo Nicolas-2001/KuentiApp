@@ -5,7 +5,7 @@ export function requireAuth(req, res, next) {
 	const token = req.cookies?.token;
 
 	if (typeof token !== "string" || !token) {
-		sendResponse.error(res, 401, "Authentication required");
+		sendResponse.error(res, 401, "Debes iniciar sesión");
 		return;
 	}
 
@@ -14,12 +14,12 @@ export function requireAuth(req, res, next) {
 	try {
 		payload = verifyAccessToken(token);
 	} catch {
-		sendResponse.error(res, 401, "Invalid token");
+		sendResponse.error(res, 401, "La sesión no es válida o expiró");
 		return;
 	}
 
 	if (typeof payload?.sub !== "string" || typeof payload.exp !== "number") {
-		sendResponse.error(res, 401, "Invalid token");
+		sendResponse.error(res, 401, "La sesión no es válida o expiró");
 		return;
 	}
 

@@ -8,8 +8,8 @@ export function errorHandler(err, req, res, next) {
 		return sendResponse.error(res, err.statusCode, err.message, err.errors);
 	}
 	if (err.type === "entity.parse.failed") {
-		return sendResponse.error(res, 400, "Invalid JSON body");
+		return sendResponse.error(res, 400, "El cuerpo de la solicitud no es un JSON válido");
 	}
 	console.error(err);
-	return sendResponse.error(res, 500, "Internal server error");
+	return sendResponse.error(res, 500, "Error interno del servidor");
 }

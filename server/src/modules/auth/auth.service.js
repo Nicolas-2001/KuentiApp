@@ -18,7 +18,7 @@ export async function loginUser({ email, password }) {
 		password,
 	);
 	if (!user || !isPasswordValid) {
-		throw new UnauthorizedError("Invalid email or password");
+		throw new UnauthorizedError("Correo o contraseña incorrectos");
 	}
 	return { id: user.id, name: user.name, email: user.email };
 }
@@ -26,7 +26,7 @@ export async function loginUser({ email, password }) {
 export async function getUserById({ id }) {
 	const user = await findActiveUserById(id);
 	if (!user) {
-		throw new UnauthorizedError("User not found");
+		throw new UnauthorizedError("Usuario no encontrado");
 	}
 	return { id: user.id, name: user.name, email: user.email };
 }

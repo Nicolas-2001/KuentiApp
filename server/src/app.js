@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.get("/api/health", (req, res) => {
-	sendResponse.success(res, 200, null, "Server is running");
+	sendResponse.success(res, 200, null, "El servidor está funcionando");
 });
 
 app.use("/api", authRouter);

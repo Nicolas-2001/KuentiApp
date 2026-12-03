@@ -18,6 +18,6 @@ export const validate = (schemas) => (req, res, next) => {
 		}
 	}
 
-	if (allErrors.length) throw new BadRequestError("Invalid data", allErrors);
+	if (allErrors.length) throw new BadRequestError("Datos inválidos", allErrors);
 	next();
 };

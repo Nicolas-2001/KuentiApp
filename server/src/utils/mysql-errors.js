@@ -4,20 +4,20 @@ const MYSQL_ERRORS = {
 	ER_DUP_ENTRY: {
 		HttpError: ConflictError,
 		messages: {
-			uq_users_email: "Email is already registered",
-			uq_budgets_user_period: "A budget already exists for that month",
+			uq_users_email: "El correo ya está registrado",
+			uq_budgets_user_period: "Ya existe un presupuesto para ese mes",
 		},
 	},
 	ER_NO_REFERENCED_ROW_2: {
 		HttpError: BadRequestError,
 		messages: {
-			fk_transactions_category: "Category does not exist",
+			fk_transactions_category: "La categoría no existe",
 		},
 	},
 	ER_ROW_IS_REFERENCED_2: {
 		HttpError: ConflictError,
 		messages: {
-			fk_transactions_category: "Category has transactions and cannot be deleted",
+			fk_transactions_category: "La categoría tiene movimientos y no se puede eliminar",
 		},
 	},
 };

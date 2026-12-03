@@ -21,7 +21,7 @@ export async function register(req, res) {
 		res,
 		201,
 		{ user: { id: userId, name, email } },
-		"User registered successfully",
+		"Usuario registrado correctamente",
 	);
 }
 
@@ -34,17 +34,17 @@ export async function login(req, res) {
 		res,
 		200,
 		{ user: { id, name, email: userEmail } },
-		"User logged in successfully",
+		"Sesión iniciada correctamente",
 	);
 }
 
 export async function logout(req, res) {
 	res.clearCookie(SESSION_COOKIE, sessionCookieOptions);
-	return sendResponse.success(res, 200, null, "User logged out successfully");
+	return sendResponse.success(res, 200, null, "Sesión cerrada correctamente");
 }
 
 export async function getMe(req, res) {
 	const { id } = req.user;
 	const user = await getUserById({ id });
-	return sendResponse.success(res, 200, { user }, "Current user retrieved successfully");
+	return sendResponse.success(res, 200, { user }, "Usuario actual obtenido correctamente");
 }
