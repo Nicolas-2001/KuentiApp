@@ -26,7 +26,7 @@
 	--font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 	--font-size-display: 3.5rem;
-	--font-size-h1: 2.25rem;
+	--font-size-h1: 1.75rem;
 	--font-size-h2: 1.5rem;
 	--font-size-h3: 1.125rem;
 	--font-size-body: 0.9375rem;
@@ -36,6 +36,18 @@
 	--font-size-amount-lg: 1.75rem;
 	--font-size-amount-md: 1.0625rem;
 	--font-size-amount-sm: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--font-size-h1: 2rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	:root {
+		--font-size-h1: 2.25rem;
+	}
 }
 
 :root,
