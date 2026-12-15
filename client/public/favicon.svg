@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img"
+    aria-label="Kuenti">
+    <title>Kuenti</title>
+    <path d="M2.15 10.45Q2.45 7.75 5.15 6.95L15.6 3.85L11.65 17.2L4.35 19.45Q2.15 20.1 2.15 17.8Z"
+        fill="#4F46E5" fill-rule="evenodd" />
+    <path d="M18.75 3.5L20.5 3Q22.05 2.55 22.05 4.5V11.4Q22.05 14.05 19.7 14.75L15 16.15Z"
+        fill="#3730A3" fill-rule="evenodd" />
+</svg>

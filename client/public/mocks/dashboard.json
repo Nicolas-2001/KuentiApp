@@ -1,0 +1,125 @@
+{
+	"success": true,
+	"message": "Resumen obtenido correctamente",
+	"data": {
+		"user": {
+			"id": 1,
+			"name": "Ana Gómez"
+		},
+		"period": "2026-11",
+		"budget": {
+			"limit": 1600000,
+			"spent": 1500000
+		},
+		"totals": {
+			"income": {
+				"amount": 2000000,
+				"count": 2
+			},
+			"expense": {
+				"amount": 1500000,
+				"count": 8
+			}
+		},
+		"expensesByCategory": [
+			{
+				"id": 5,
+				"key": "vivienda",
+				"name": "Vivienda",
+				"amount": 650000
+			},
+			{
+				"id": 6,
+				"key": "alimentacion",
+				"name": "Alimentación",
+				"amount": 400000
+			},
+			{
+				"id": 7,
+				"key": "transporte",
+				"name": "Transporte",
+				"amount": 180000
+			},
+			{
+				"id": 8,
+				"key": "servicios",
+				"name": "Servicios",
+				"amount": 150000
+			},
+			{
+				"id": 9,
+				"key": "salud",
+				"name": "Salud",
+				"amount": 70000
+			},
+			{
+				"id": 11,
+				"key": "ocio",
+				"name": "Ocio",
+				"amount": 50000
+			}
+		],
+		"recentTransactions": [
+			{
+				"id": 108,
+				"type": "expense",
+				"amount": 60000,
+				"date": "2026-11-19",
+				"note": null,
+				"category": {
+					"id": 7,
+					"key": "transporte",
+					"name": "Transporte"
+				}
+			},
+			{
+				"id": 107,
+				"type": "expense",
+				"amount": 80000,
+				"date": "2026-11-18",
+				"note": "Plaza de mercado",
+				"category": {
+					"id": 6,
+					"key": "alimentacion",
+					"name": "Alimentación"
+				}
+			},
+			{
+				"id": 106,
+				"type": "expense",
+				"amount": 70000,
+				"date": "2026-11-17",
+				"note": "Droguería",
+				"category": {
+					"id": 9,
+					"key": "salud",
+					"name": "Salud"
+				}
+			},
+			{
+				"id": 105,
+				"type": "expense",
+				"amount": 50000,
+				"date": "2026-11-16",
+				"note": "Cine con amigos",
+				"category": {
+					"id": 11,
+					"key": "ocio",
+					"name": "Ocio"
+				}
+			},
+			{
+				"id": 104,
+				"type": "income",
+				"amount": 200000,
+				"date": "2026-11-15",
+				"note": "Diseño de un logo",
+				"category": {
+					"id": 2,
+					"key": "freelance",
+					"name": "Freelance"
+				}
+			}
+		]
+	}
+}

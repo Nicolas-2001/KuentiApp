@@ -1,0 +1,17 @@
+.logo {
+	display: block;
+	height: 1.25rem;
+	width: auto;
+}
+
+.logo__mark {
+	fill: var(--logo-mark);
+}
+
+.logo__mark-accent {
+	fill: var(--logo-mark-accent);
+}
+
+.logo__text {
+	fill: var(--logo-text);
+}
