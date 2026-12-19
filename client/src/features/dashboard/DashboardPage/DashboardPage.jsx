@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import PageHeader from "../../../shared/components/PageHeader/PageHeader";
+import BudgetCard from "../../budget/BudgetCard/BudgetCard";
 
 export default function DashboardPage() {
 	const [dashboardData, setDashboardData] = useState(null);
@@ -44,5 +45,10 @@ export default function DashboardPage() {
 
 	const firstName = dashboardData.user.name.split(" ")[0];
 
-	return <PageHeader eyebrow="Resumen mensual" title={`Hola, ${firstName}`} />;
+	return (
+		<>
+			<PageHeader eyebrow="Resumen mensual" title={`Hola, ${firstName}`} />
+			<BudgetCard limit={dashboardData.budget.limit} spent={dashboardData.budget.spent} />
+		</>
+	);
 }
